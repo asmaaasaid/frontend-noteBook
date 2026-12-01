@@ -1,0 +1,624 @@
+/* ==========================================================
+   Beauty-Store - style.css
+   By : Asmaa Said | Frontend Developer
+   ----------------------------------------------------------
+   Table of contents
+   01. Variables
+   02. Reset, Base & Navbar
+   03. Hero
+   04. Products Trending Section
+   05. New Collection
+   06. Choose
+   07. Beauty
+   08. Footer
+   09. Responsive (Media Queries)
+   ========================================================== */
+
+/* ==========================================================
+   01. Variables
+   ========================================================== */
+:root {
+  --space-section: clamp(40px, 5vw, 64px);
+  /* Colors */
+  --white: #fff;
+  --black: #000;
+  --primary: #d4a6b6;
+  --primary-light: #dfb8c5;
+  --text-muted: #77696c;
+  --text-soft: #877075;
+  --text-color: rgb(85, 77, 77);
+  /* Fonts */
+  --font-body: "Roboto", sans-serif;
+  --font-heading: "Marcellus", serif;
+}
+
+/* ==========================================================
+   02. Reset, Base & Navbar
+   Layout: Flexbox
+   ========================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+button,
+li,
+span,
+p {
+  font-family: var(--font-body);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+main {
+  padding-inline: 20px;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding-block: 18px;
+}
+.nav-logo {
+  width: 25%;
+  display: flex;
+  align-items: center;
+}
+.nav-list {
+  width: 50%;
+  display: flex;
+  align-items: center;
+}
+.nav-icon {
+  width: 25%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+/* Hamburger button: hidden on desktop, shown on mobile */
+nav .nav-toggle {
+  display: none;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+nav .nav-toggle:hover {
+  background: none;
+}
+.nav-icon i,
+.nav-icon span {
+  margin-right: 15px;
+}
+.nav-list ul li {
+  list-style: none;
+  text-transform: uppercase;
+  transition: all 0.8s;
+}
+.nav-list ul {
+  display: flex;
+
+  justify-content: space-between;
+  width: 100%;
+}
+.nav-list ul li:hover,
+.footer-lists ul li:hover {
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Cursor: icons and navbar items are interactive, so show the pointer */
+i[class*="fa-"],
+nav li,
+nav a,
+nav button,
+.navbar li,
+.navbar a,
+.navbar button,
+.nav-list li,
+.nav-list a {
+  cursor: pointer;
+}
+
+/* ==========================================================
+   03. Hero
+   Layout: Flexbox
+   ========================================================== */
+.hero-section {
+  width: 100%;
+  background-image: url(../images/hero.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+.hero-content {
+  color: var(--white);
+  padding-left: 30px;
+}
+.hero-content h4,
+.new-collection h4 {
+  text-transform: uppercase;
+  font-weight: 100;
+  margin-bottom: 20px;
+}
+.hero-content h1 {
+  margin-bottom: 20px;
+  text-transform: capitalize;
+  font-size: 50px;
+  letter-spacing: 2px;
+}
+.hero-content p,
+.new-collection p {
+  margin-bottom: 20px;
+  font-size: 18px;
+  text-transform: capitalize;
+}
+button {
+  background-color: var(--white);
+  border: 0;
+  padding: 12px 25px;
+  border-radius: 2px;
+  font-size: 17px;
+  text-transform: capitalize;
+  transition: all 0.7s;
+}
+button:hover {
+  color: var(--primary);
+}
+
+/* ==========================================================
+   04. Products Trending Section
+   Layout: Flexbox
+   ========================================================== */
+.product-category {
+  padding-block: 70px;
+}
+.product-category .product-heading {
+  text-align: center;
+  letter-spacing: 2px;
+}
+.product-heading h5 {
+  color: var(--text-soft);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-weight: 100;
+}
+.product-heading h2 {
+  text-transform: capitalize;
+  font-weight: 300;
+  font-size: 40px;
+}
+.all-products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 50px;
+}
+.all-products .product {
+  width: 24%;
+  position: relative;
+}
+.all-products .product img {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.product .product-info i {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+.product .product-info h4 {
+  margin-bottom: 10px;
+  text-transform: capitalize;
+  font-weight: 200;
+}
+.product .product-info p {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.product .product-info p span {
+  color: var(--primary);
+  text-decoration: line-through;
+}
+.layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  padding-inline: 10px;
+}
+.sale {
+  background-color: var(--white);
+  width: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-transform: capitalize;
+  font-size: 18px;
+  color: var(--text-muted);
+  border-radius: 20px;
+  box-shadow: 2px 2px 10px var(--primary-light);
+}
+.bag {
+  background-color: var(--white);
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 2px 2px 10px var(--primary-light);
+  opacity: 0;
+}
+.bag i {
+  font-size: 17px;
+  color: var(--text-color);
+  transition: all 0.5s;
+}
+.bag i:hover {
+  color: var(--black);
+  cursor: pointer;
+}
+.all-products .product .bag {
+  transition: all 0.7s;
+}
+.all-products .product:hover .bag {
+  opacity: 1;
+}
+.product-img {
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.product-img img {
+  transition: all 0.7s;
+}
+.product-img:hover img {
+  transform: scale(1.1);
+}
+
+/* ==========================================================
+   05. New Collection
+   Layout: Flexbox
+   ========================================================== */
+.new-collection {
+  width: 100%;
+  height: 100vh;
+  background-image: url(../images/bg-03.jpg);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  display: flex;
+  align-items: center;
+  padding-left: 30px;
+  color: var(--white);
+}
+.new-collection h2 {
+  margin-bottom: 20px;
+  text-transform: capitalize;
+  font-size: 35px;
+  letter-spacing: 2px;
+}
+.client-section {
+  padding-block: 50px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.client-section .paragraph1 {
+  flex: 1 1 400px; /* grow | shrink | basis */
+}
+.client-section .client-rating {
+  flex: 1 1 400px;
+}
+.client-section .paragraph1 h4 {
+  text-transform: uppercase;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+.client-section .paragraph1 h2 {
+  font-size: 35px;
+  font-weight: 300;
+  text-transform: capitalize;
+}
+.client-section .client-rating .client {
+  margin-bottom: 25px;
+}
+.client-section .client-rating .client p {
+  margin-block: 15px;
+}
+.client-section .client-rating .client h4 {
+  text-transform: capitalize;
+}
+.client-section .client-rating .client .icon-rating i {
+  font-size: 14px;
+  color: rgb(219, 198, 7);
+}
+
+/* ==========================================================
+   06. Choose
+   Layout: Flexbox
+   ========================================================== */
+.choose-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.choose-section .fast,
+.choose-section .free,
+.choose-section .easy,
+.choose-section .text {
+  flex-basis: 300px;
+  flex-grow: 1;
+  flex-shrink: 1;
+  display: flex;
+}
+.choose-section .choose-icon {
+  background-color: var(--primary);
+  width: 105px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.choose-icon i {
+  color: var(--white);
+}
+.choose-section .choose-text {
+  margin-left: 20px;
+}
+.choose-section .choose-text h3 {
+  text-transform: capitalize;
+  margin-bottom: 10px;
+  font-size: 22px;
+}
+.choose-section .choose-text p {
+  line-height: 25px;
+  color: #ce7d99;
+}
+.choose-section .fast:hover .choose-icon,
+.choose-section .free:hover .choose-icon,
+.choose-section .easy:hover .choose-icon {
+  background-color: var(--black);
+}
+.choose-section .text h3 {
+  text-transform: capitalize;
+  font-size: 22px;
+  color: #975d71;
+}
+
+/* ==========================================================
+   07. Beauty
+   Layout: Flexbox
+   ========================================================== */
+.beauty-section {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 50px;
+  flex-wrap: wrap;
+}
+.beauty-gallery1 {
+  background-image: url("../images/bg-001.jpg");
+  background-position: center;
+  background-size: cover;
+  height: 60vh;
+  flex-basis: 500px;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+.beauty-gallery2 {
+  background-image: url("../images/bg-02.jpg");
+  background-position: center;
+  background-size: cover;
+  height: 60vh;
+  flex-basis: 500px;
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+.beauty-txt {
+  margin-left: 30px;
+
+  line-height: 35px;
+  color: var(--white);
+}
+.beauty-txt h5 {
+  font-weight: 200;
+  text-transform: uppercase;
+}
+.beauty-txt h2 {
+  font-size: 40px;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+.beauty-txt h3 {
+  font-weight: 300;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================
+   08. Footer
+   Layout: Flexbox
+   ========================================================== */
+footer {
+  background-color: #f6edf0;
+  margin-top: 50px;
+}
+.footer-p1 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-block: 40px;
+  border-bottom: 1px solid var(--primary-light);
+  padding-inline: 20px;
+}
+.footer-p1 h2 {
+  text-transform: capitalize;
+  flex: 1 1 500px;
+  font-weight: 300;
+}
+.footer-p1 div {
+  flex: 1 1 500px;
+  display: flex;
+  justify-content: space-between;
+}
+.footer-p1 div input {
+  width: 70%;
+  outline: 0px;
+  padding-left: 10px;
+  border: 1px solid #e4ccd4;
+}
+.footer-p1 div input::placeholder {
+  font-size: 17px;
+}
+.footer-p1 div button {
+  background-color: var(--black);
+  color: var(--white);
+  text-transform: uppercase;
+}
+.footer-p2 {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 40px 20px;
+  border-bottom: 1px solid var(--primary-light);
+}
+.footer-logo,
+.footer-lists {
+  flex: 1 1 500px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+}
+.footer-lists {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.footer-lists ul,
+.footer-lists div {
+  flex: 1 1 210px;
+}
+.footer-lists ul {
+  list-style: none;
+  text-transform: capitalize;
+  line-height: 25px;
+}
+.footer-lists ul li {
+  transition: all 0.8s;
+}
+.footer-p3 {
+  padding: 30px 20px;
+  font-size: 18px;
+}
+
+/* Spacing rhythm: one vertical spacing token for all sections */
+.product-category,
+.client-section {
+  padding-block: var(--space-section);
+}
+
+/* ==========================================================
+   09. Responsive (Media Queries)
+   Layout: Breakpoints from large to small (desktop first)
+   ========================================================== */
+/* (min-width:769px) and (max-width:992px) */
+@media screen and (min-width: 769px) and (max-width: 992px) {
+  .all-products .product {
+    width: 32%;
+    margin-bottom: 20px;
+  }
+}
+/* only (max-width:768px) */
+@media only screen and (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 30px;
+  }
+  .hero-content p {
+    font-size: 16px;
+  }
+  button {
+    padding: 10px 15px;
+    font-size: 16px;
+  }
+  .all-products .product {
+    width: 49%;
+    margin-bottom: 20px;
+  }
+  .choose-section {
+    text-align: center;
+  }
+
+  .choose-section .free,
+  .choose-section .fast,
+  .choose-section .easy,
+  .choose-section .text {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .choose-section .choose-icon {
+    width: 40px;
+    margin-bottom: 10px;
+  }
+  .choose-section .choose-text h3 {
+    font-size: 17px;
+  }
+  .footer-logo {
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .footer-lists {
+    justify-content: center;
+    text-align: center;
+    row-gap: 20px;
+  }
+}
+/* ==== Mobile navbar (hamburger menu) ==== */
+@media screen and (max-width: 992px) {
+  nav {
+    align-items: center;
+    padding-inline: 16px;
+  }
+  .nav-logo {
+    width: auto;
+    margin-right: auto;
+  }
+  .nav-icon {
+    width: auto;
+  }
+  nav .nav-toggle {
+    display: block;
+  }
+  .nav-list {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+  .nav-open .nav-list {
+    display: flex;
+  }
+  .nav-list ul {
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 15px;
+    text-align: center;
+  }
+}

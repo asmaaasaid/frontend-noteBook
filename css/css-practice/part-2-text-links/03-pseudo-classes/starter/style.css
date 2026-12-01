@@ -1,0 +1,51 @@
+/* Exercise: write your CSS here. Follow the README tasks. */
+
+
+
+body {
+  /* TODO */
+}
+
+.list {
+  /* TODO */
+}
+
+.list li {
+  /* TODO */
+}
+
+.list li:nth-child(odd) {
+  /* TODO */
+}
+
+.list li:first-child {
+  /* TODO */
+}
+
+.list li:last-child {
+  /* TODO */
+}
+
+input {
+  /* TODO */
+}
+
+input:focus {
+  /* TODO */
+}
+
+input:invalid {
+  /* TODO */
+}
+
+input:valid {
+  /* TODO */
+}
+
+button {
+  /* TODO */
+}
+
+button:hover {
+  /* TODO */
+}

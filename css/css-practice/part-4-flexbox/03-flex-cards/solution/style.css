@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; padding: 24px; }
+.cards { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.card { flex: 1 1 220px; padding: 30px; border-radius: 12px; color: #04141a; font-weight: bold; text-align: center; }
+.c1 { background: #22d3ee; }
+.c2 { background: #ff8fc0; order: 5; }
+.c3 { background: #ffc857; align-self: flex-end; }
+.c4 { background: #6ee7b7; }
+.c5 { background: #b9a8ff; order: -1; }

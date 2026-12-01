@@ -1,0 +1,39 @@
+/* Exercise: write your CSS here. Follow the README tasks. */
+
+
+
+body {
+  /* TODO */
+}
+
+.wrap {
+  /* TODO */
+}
+
+.loader {
+  /* TODO */
+}
+
+@keyframes spin {
+  /* TODO: add the steps */
+}
+
+.btn {
+  /* TODO */
+}
+
+.btn:hover {
+  /* TODO */
+}
+
+@keyframes pulse {
+  /* TODO: add the steps */
+}
+
+.fade {
+  /* TODO */
+}
+
+@keyframes fade-in {
+  /* TODO: add the steps */
+}

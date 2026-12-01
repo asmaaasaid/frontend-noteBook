@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; padding: 40px; }
+.card { width: 320px; border: 1px solid #ccc; border-radius: 12px; overflow: hidden; }
+.image { position: relative; height: 180px; background: #0e8f9e; color: #fff; }
+.overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.35); z-index: 1; }
+.badge { position: absolute; top: 12px; right: 12px; background: #e5365b; padding: 4px 14px; border-radius: 999px; z-index: 3; }
+.image h2 { position: absolute; bottom: 12px; left: 16px; margin: 0; z-index: 2; }
+.card p { padding: 0 16px; }

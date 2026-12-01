@@ -1,0 +1,39 @@
+/* Exercise: write your CSS here. Follow the README tasks. */
+
+
+
+* {
+  /* TODO */
+}
+
+body {
+  /* TODO */
+}
+
+.layout {
+  /* TODO */
+}
+
+.layout > * {
+  /* TODO */
+}
+
+header {
+  /* TODO */
+}
+
+aside {
+  /* TODO */
+}
+
+main {
+  /* TODO */
+}
+
+footer {
+  /* TODO */
+}
+
+@media (max-width: 600px) {
+  /* TODO */
+}

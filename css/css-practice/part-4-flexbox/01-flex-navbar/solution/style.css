@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+.nav { display: flex; align-items: center; gap: 24px; padding: 16px 32px; background: #0e8f9e; }
+.nav a { color: #fff; text-decoration: none; }
+.logo { margin-right: auto; font-weight: bold; font-size: 1.3rem; }
+.btn { background: #ffc857; color: #222 !important; padding: 8px 18px; border-radius: 8px; }

@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+:root { --bg: #ffffff; --text: #22333b; --main: #0e8f9e; --accent: #ffc857; }
+.dark { --bg: #0b1220; --text: #eef3f5; --main: #22d3ee; --accent: #ff8fc0; }
+body { margin: 0; font-family: Arial, sans-serif; background: var(--bg); color: var(--text); }
+.hero { padding: 60px 30px; text-align: center; background: linear-gradient(135deg, var(--main), var(--accent)); color: #04141a; }
+.btn { padding: 12px 28px; border: 0; border-radius: 10px; background: var(--text); color: var(--bg); }
+.wheel { width: 160px; height: 160px; margin: 30px auto; border-radius: 50%; background: conic-gradient(red, yellow, green, cyan, blue, magenta, red); }

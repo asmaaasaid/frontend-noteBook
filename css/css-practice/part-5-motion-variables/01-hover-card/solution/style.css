@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; display: flex; justify-content: center; padding: 60px; background: #eef3f5; }
+.card { width: 280px; padding: 20px; background: #fff; border-radius: 16px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.card:hover { transform: translateY(-8px) scale(1.04); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.2); }
+.thumb { height: 120px; border-radius: 12px; background: linear-gradient(135deg, #0e8f9e, #22d3ee); transition: transform 0.4s; transform-origin: bottom left; }
+.card:hover .thumb { transform: rotate(5deg); }

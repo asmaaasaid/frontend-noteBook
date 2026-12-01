@@ -1,0 +1,11 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; padding: 30px; background: #fff; }
+.row { display: flex; gap: 16px; margin-bottom: 24px; }
+.box { width: 140px; height: 100px; line-height: 100px; text-align: center; color: #fff; font-weight: bold; border-radius: 10px; }
+.named { background: tomato; }
+.hex { background: #ff6347; }
+.rgb { background: rgb(255, 99, 71); }
+.hsl { background: hsl(9, 100%, 64%); }
+.stage { background: linear-gradient(90deg, gold, tomato); padding: 20px; border-radius: 14px; }
+.rgba { background: rgba(0, 128, 0, 0.3); color: #000; }
+.opacity { background: green; opacity: 0.4; color: #000; }

@@ -1,0 +1,5 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+header { position: sticky; top: 0; z-index: 10; background: #0e8f9e; color: #fff; padding: 16px 24px; font-weight: bold; }
+main { padding: 24px; }
+.spacer { height: 700px; background: linear-gradient(#eef7f9, #cfe9ee); margin: 16px 0; padding: 16px; }
+.top { position: fixed; bottom: 20px; right: 20px; background: #e5365b; color: #fff; padding: 12px 18px; border-radius: 999px; text-decoration: none; }

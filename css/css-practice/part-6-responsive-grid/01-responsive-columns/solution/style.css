@@ -1,0 +1,7 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; padding: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px; }
+.col { flex: 0 0 100%; padding: 40px 20px; border-radius: 12px; text-align: center; font-weight: bold; }
+.a { background: #22d3ee; } .b { background: #ff8fc0; } .c { background: #ffc857; }
+@media (min-width: 600px) { .col { flex-basis: calc(50% - 8px); } }
+@media (min-width: 992px) { .col { flex-basis: calc(33.333% - 11px); } }

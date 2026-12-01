@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; padding: 16px; }
+.layout { display: grid; grid-template-columns: 200px 1fr; grid-template-rows: auto 240px auto; gap: 12px; }
+.layout > * { padding: 20px; border-radius: 10px; font-weight: bold; }
+header { grid-column: 1 / -1; background: #22d3ee; }
+aside { background: #ff8fc0; }
+main { background: #ffc857; }
+footer { grid-column: 1 / -1; background: #6ee7b7; }
+@media (max-width: 600px) { .layout { grid-template-columns: 1fr; grid-template-rows: auto; } }

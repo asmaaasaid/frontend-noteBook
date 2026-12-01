@@ -1,0 +1,504 @@
+/* ==========================================================
+   x - style.css
+   By : Asmaa Said | Frontend Developer
+   ----------------------------------------------------------
+   Table of contents
+   01. Variables
+   02. Reset, Base & Navbar
+   03. Hero & About
+   04. Best Section
+   05. Books
+   06. Video Section
+   07. Footer
+   08. Responsive (Media Queries)
+   ========================================================== */
+
+/* ==========================================================
+   01. Variables
+   ========================================================== */
+:root {
+  --space-section: clamp(40px, 5vw, 64px);
+  --footer-text: rgba(255, 255, 255, 0.78);
+  --footer-bg: #25272d;
+  /* Colors */
+  --white: #fff;
+  --primary: rgb(74, 74, 231);
+  --primary-dark: rgb(54, 54, 217);
+  --page-bg: rgb(243, 239, 239);
+  --text-color: rgb(68, 68, 68);
+  --text-dark: rgb(31, 30, 30);
+  --text-muted: rgb(117, 117, 117);
+  --main-font: "Heebo", sans-serif;
+}
+
+/* ==========================================================
+   02. Reset, Base & Navbar
+   Layout: Flexbox + Grid
+   ========================================================== */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: var(--page-bg);
+  font-family: var(--main-font);
+}
+li,
+p,
+span,
+button,
+h4,
+h5 {
+  font-family: var(--main-font);
+}
+p {
+  color: var(--text-color);
+}
+.navbar {
+  display: flex;
+  padding-top: 30px;
+  padding-bottom: 20px;
+  flex-wrap: wrap;
+  row-gap: 15px;
+}
+.nav-logo {
+  width: 20%;
+  display: flex;
+  justify-content: center;
+}
+.nav-list {
+  width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-icon {
+  width: 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.nav-list ul {
+  display: flex;
+  justify-content: space-around;
+  width: 50%;
+}
+.nav-list ul li {
+  list-style: none;
+  text-transform: capitalize;
+  font-size: 15px;
+  color: var(--text-dark);
+}
+.nav-list ul li:hover {
+  color: rgb(67, 66, 66);
+}
+.nav-icon span {
+  margin-left: 15px;
+  margin-right: 15px;
+}
+/* Hamburger button: hidden on desktop, shown on mobile */
+nav .nav-toggle {
+  display: none;
+  padding: 4px 8px;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+nav .nav-toggle:hover {
+  background: none;
+}
+
+/* Cursor: icons and navbar items are interactive, so show the pointer */
+i[class*="fa-"],
+nav li,
+nav a,
+nav button,
+.navbar li,
+.navbar a,
+.navbar button,
+.nav-list li,
+.nav-list a {
+  cursor: pointer;
+}
+
+/* ==========================================================
+   03. Hero & About
+   Layout: Grid (2 columns) + Flexbox
+   ========================================================== */
+.hero-section,
+.about-section {
+  padding-block: 20px;
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+.hero-section .hero-text {
+  display: flex;
+  align-items: center;
+}
+.hero-section .hero-image {
+  display: flex;
+  align-items: center;
+}
+.hero-section .hero-image img {
+  width: min(70%, 380px);
+  height: auto;
+}
+.hero-section .hero-text h3,
+.about-section .about-text h3 {
+  color: var(--primary);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+.hero-section .hero-text h1,
+.about-section .about-text h2 {
+  font-size: clamp(28px, 4vw, 40px);
+  margin-bottom: 20px;
+}
+.hero-section .hero-text p,
+.about-section .about-text p {
+  text-transform: capitalize;
+  margin-bottom: 20px;
+}
+.hero-section .hero-text .buy {
+  background-color: var(--primary);
+  color: var(--white);
+  text-transform: capitalize;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 5px;
+}
+.hero-section .hero-text .buy:hover {
+  background-color: var(--primary-dark);
+}
+.hero-section .hero-text .read,
+.about-section .about-text .read {
+  background-color: transparent;
+  color: var(--primary);
+  text-transform: capitalize;
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 5px;
+  border: 1px solid var(--primary);
+}
+.hero-section .hero-text .read:hover,
+.about-section .about-text .read:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+.about-section .about-image {
+}
+.about-section .about-image img {
+  width: min(80%, 380px);
+}
+.about-section .about-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* ==========================================================
+   04. Best Section
+   Layout: Grid (auto-fit)
+   ========================================================== */
+.best-section {
+  padding-block: 20px;
+  width: 90%;
+  margin: auto;
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+.best-section div {
+}
+.best-section div h3 {
+  margin-top: 15px;
+  margin-bottom: 15px;
+}
+.best-seller {
+  padding-block: 20px;
+  width: 90%;
+  margin: auto;
+  margin-top: 50px;
+}
+.best-seller h2,
+.best-seller p {
+  text-align: center;
+  margin-bottom: 15px;
+}
+/* ==========================================================
+   05. Books
+   Layout: Grid (auto-fit)
+   ========================================================== */
+.all-books {
+  display: grid;
+  margin-top: 50px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 20px;
+}
+.all-books .book {
+  text-transform: capitalize;
+}
+.all-books .book img {
+  width: 100%;
+  transition: all 0.7s;
+}
+.all-books .book:hover img {
+  box-shadow: 4px 4px 10px var(--text-muted);
+  opacity: 0.9;
+}
+/* ==========================================================
+   06. Video Section
+   Layout: Flexbox + Grid
+   ========================================================== */
+.video-cover {
+  width: 100%;
+  background-image: url(../images/author-book-store-latest-movie-bg-img.jpg);
+  background-size: cover;
+  background-position: center;
+  margin-top: 50px;
+  min-height: 100vh;
+}
+.layer {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px 5%;
+  min-height: 100vh;
+}
+.youtube {
+  text-align: center;
+  flex: 1 1 280px;
+}
+.youtube i {
+  font-size: 60px;
+  color: var(--white);
+}
+.youtube-text {
+  flex: 1 1 280px;
+}
+.youtube-text h2 {
+  font-size: 30px;
+  color: var(--white);
+  margin-bottom: 30px;
+}
+.youtube-text p {
+  color: var(--white);
+  text-transform: capitalize;
+}
+.youtube-videos {
+  width: 90%;
+  margin: auto;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  margin-top: 50px;
+}
+.youtube-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.youtube-heading span {
+  color: var(--primary);
+}
+.all-videos {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px;
+}
+.video {
+  text-align: center;
+  overflow: hidden;
+}
+.video img {
+  width: 100%;
+  margin-bottom: 20px;
+  transition: all 0.7s;
+}
+.video img:hover {
+  transform: scale(1.1);
+}
+.book-hover span {
+  color: var(--primary);
+  margin-top: 20px;
+}
+.book-hover span:hover {
+  color: rgb(30, 29, 29);
+  cursor: pointer;
+}
+.book-hover {
+  padding-bottom: 10px;
+}
+.book-hover:hover {
+  border-bottom: 1px solid rgb(192, 190, 190);
+}
+.book-hover img {
+  transition: all 0.7s;
+}
+.book-hover:hover img {
+  transform: translateY(-10px);
+}
+.footer-part1 {
+  background-color: var(--white);
+  text-align: center;
+  padding-top: 50px;
+  padding-bottom: 50px;
+  text-transform: capitalize;
+}
+.footer-part1 h2 {
+  margin-bottom: 20px;
+}
+/* ==========================================================
+   07. Footer
+   Layout: Flexbox
+   ========================================================== */
+.footer-part2 {
+  padding-top: 100px;
+  padding-bottom: 100px;
+  background-color: var(--footer-bg);
+  color: var(--white);
+}
+.footer-part2 .footer {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+.footer-part2 .footer div {
+  flex: 1 1 220px;
+}
+.footer-part2 .footer .footer-list ul li {
+  list-style: none;
+}
+.footer-part2 .footer .footer-list ul {
+  display: flex;
+  justify-content: space-between;
+  text-transform: capitalize;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.footer-part2 .footer .footer-icon {
+  display: flex;
+  justify-content: center;
+}
+.footer-part2 .footer .footer-icon i {
+  margin-left: 20px;
+  transition: all 0.9s;
+}
+.footer-part2 .footer .footer-icon i:hover {
+  transform: translateY(-10px);
+}
+
+/* Footer: light text on the dark background, aligned and proportional */
+.footer-part2 .footer {
+  width: 90%;
+  margin-inline: auto;
+  align-items: center;
+}
+.footer-logo img {
+  max-width: 100%;
+  height: auto;
+}
+.footer-part2 .footer .footer-list ul li {
+  color: var(--footer-text);
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.footer-part2 .footer .footer-list ul li:hover {
+  color: var(--white);
+}
+.footer-part2 .footer .footer-icon {
+  gap: 20px;
+  font-size: 20px;
+  color: var(--white);
+}
+.footer-part2 .footer .footer-icon i {
+  margin-left: 0;
+}
+
+/* Spacing rhythm: one vertical spacing token for all sections */
+.hero-section,
+.about-section {
+  align-items: center;
+  padding-block: var(--space-section);
+}
+.best-section,
+.best-seller {
+  padding-block: calc(var(--space-section) / 2);
+  margin-top: 0;
+}
+.video-cover {
+  min-height: 70vh;
+  margin-top: 0;
+}
+.footer-part2 {
+  padding-block: var(--space-section);
+}
+
+/* ==========================================================
+   08. Responsive (Media Queries)
+   Layout: Breakpoints from large to small (desktop first)
+   ========================================================== */
+/* (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  .hero-section,
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+  .footer-part2 {
+    padding-block: 50px;
+  }
+}
+/* (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  .hero-section,
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+  .footer-part2 {
+    padding-block: 50px;
+  }
+}
+/* ==== Mobile navbar (hamburger menu) ==== */
+@media screen and (max-width: 992px) {
+  .navbar {
+    align-items: center;
+    padding-inline: 16px;
+  }
+  .nav-logo {
+    width: auto;
+    margin-right: auto;
+  }
+  .nav-icon {
+    width: auto;
+  }
+  nav .nav-toggle {
+    display: block;
+  }
+  .nav-list {
+    display: none;
+    order: 3;
+    width: 100%;
+  }
+  .nav-open .nav-list {
+    display: flex;
+  }
+  .nav-list ul {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+}

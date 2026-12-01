@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Projects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#f4f8fb; --card:#fff; --ink:#12263f; --muted:#5b6f86; --teal:#14a3a0; --line:#dce7f0; --radius:18px; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Cairo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  .hero { padding:64px 20px 40px; text-align:center; background:linear-gradient(180deg,#e6f5f4,var(--bg)); }
+  .hero small { color:var(--teal); font-weight:700; letter-spacing:.12em; }
+  .hero h1 { font-size:clamp(2rem,5vw,3.2rem); font-weight:800; margin:6px 0; }
+  .hero p { max-width:640px; margin:0 auto; color:var(--muted); }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:22px; }
+  .tags span { background:#fff; border:1px solid var(--line); padding:4px 14px; border-radius:999px; font-size:.9rem; font-weight:600; direction:ltr; }
+  .grid { width:min(100% - 2rem,1100px); margin:30px auto 60px; display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:transform .25s, box-shadow .25s; }
+  .card:hover { transform:translateY(-6px); box-shadow:0 16px 36px rgba(18,38,63,.12); }
+  .card img { width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; display:block; border-bottom:1px solid var(--line); }
+  .body { padding:18px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .body h2 { font-size:1.25rem; direction:ltr; text-align:right; }
+  .body p { color:var(--muted); font-size:.95rem; flex:1; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; direction:ltr; justify-content:flex-end; }
+  .chips b { font-size:.75rem; background:#e8f6f3; color:#0e7f7c; padding:1px 10px; border-radius:999px; }
+  .go { color:var(--teal); font-weight:700; }
+  footer { text-align:center; padding:26px 20px 40px; color:var(--muted); border-top:1px solid var(--line); direction:ltr; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <small>CSS PROJECTS</small>
+  <h1>مشاريع CSS كاملة</h1>
+  <p>6 مشاريع جاهزة، كل مشروع الكود الخاص به مقسم لأجزاء موضحة داخل كومنت وبيستخدم Grid و Flexbox و Variables و Responsive.</p>
+  <div class="tags"><span>Grid</span><span>Flexbox</span><span>CSS Variables</span><span>Responsive</span></div>
+</header>
+
+<main class="grid">
+  <a class="card" href="antique/index.html"><img src="thumbs/antique.jpg" alt="Antique"><div class="body"><h2>Antique</h2><p>موقع متجر انتيكات بصفحة Landing كاملة.</p><div class="chips"><b>Grid</b><b>clamp()</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="Brikly/index.html"><img src="thumbs/Brikly.jpg" alt="Brikly"><div class="body"><h2>Brikly</h2><p>موقع شركة خدمات مع شهادات وعملاء.</p><div class="chips"><b>Grid auto-fit</b><b>Flexbox</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="organic/index.html"><img src="thumbs/organic.jpg" alt="Organic"><div class="body"><h2>Organic</h2><p>موقع منتجات عضوية.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="beauty-store/index.html"><img src="thumbs/beauty-store.jpg" alt="Beauty Store"><div class="body"><h2>Beauty Store</h2><p>متجر منتجات تجميل.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="portfolio/index.html"><img src="thumbs/portfolio.jpg" alt="Portfolio"><div class="body"><h2>Portfolio</h2><p>موقع Portfolio شخصي.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="book-store/index.html"><img src="thumbs/book-store.jpg" alt="Book Store"><div class="body"><h2>Book Store</h2><p>موقع مؤلف ومتجر كتب.</p><div class="chips"><b>Grid auto-fit</b><b>Responsive</b></div><span class="go">افتح المشروع ←</span></div></a>
+</main>
+
+<footer>By : Asmaa Said | Frontend Developer</footer>
+</body>
+</html>

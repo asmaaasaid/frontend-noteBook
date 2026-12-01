@@ -1,0 +1,83 @@
+/* Exercise: write your CSS here. Follow the README tasks. */
+
+
+
+* {
+  /* TODO */
+}
+
+:root {
+  /* TODO */
+}
+
+body {
+  /* TODO */
+}
+
+.nav {
+  /* TODO */
+}
+
+.nav a {
+  /* TODO */
+}
+
+.nav a:hover {
+  /* TODO */
+}
+
+.logo {
+  /* TODO */
+}
+
+.hero {
+  /* TODO */
+}
+
+.hero p {
+  /* TODO */
+}
+
+.btn {
+  /* TODO */
+}
+
+.btn:hover {
+  /* TODO */
+}
+
+.section {
+  /* TODO */
+}
+
+.section h2 {
+  /* TODO */
+}
+
+.skills {
+  /* TODO */
+}
+
+.skill {
+  /* TODO */
+}
+
+.projects {
+  /* TODO */
+}
+
+.project {
+  /* TODO */
+}
+
+.project:hover {
+  /* TODO */
+}
+
+footer {
+  /* TODO */
+}
+
+@media (min-width: 768px) {
+  /* TODO */
+}

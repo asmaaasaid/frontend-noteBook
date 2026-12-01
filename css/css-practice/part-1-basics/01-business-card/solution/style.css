@@ -1,0 +1,29 @@
+* { box-sizing: border-box; }
+body { background: #eef3f5; font-family: Arial, sans-serif; padding-top: 60px; }
+#card {
+  width: 360px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #ffffff;
+  border: 2px solid #0e8f9e;
+  border-radius: 16px;
+  text-align: center;
+  color: rgb(34, 51, 59);
+}
+.avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: hsl(186, 82%, 33%);
+  color: white;
+  line-height: 80px;
+  font-weight: bold;
+}
+.subtitle { color: hsl(186, 82%, 33%); margin-top: 0; }
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  background: rgba(14, 143, 158, 0.15);
+  border-radius: 999px;
+}
