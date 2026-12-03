@@ -6,8 +6,9 @@
 <title>CSS Projects</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-  :root { --bg:#f4f8fb; --card:#fff; --ink:#12263f; --muted:#5b6f86; --teal:#14a3a0; --line:#dce7f0; --radius:18px; }
+  :root { --bg:#f4f8fb; --card:#fff; --ink:#12263f; --muted:#5b6f86; --teal:#14a3a0; --line:#dce7f0; --radius:18px; --sky:#8fd3f4; --sky-soft:#e3f4fd; --yellow:#ffd166; --yellow-soft:#fff4d1; --navy:#0b1b33; }
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family:"Cairo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
   .hero { padding:64px 20px 40px; text-align:center; background:linear-gradient(180deg,#e6f5f4,var(--bg)); }
@@ -27,23 +28,37 @@
   .chips b { font-size:.75rem; background:#e8f6f3; color:#0e7f7c; padding:1px 10px; border-radius:999px; }
   .go { color:var(--teal); font-weight:700; }
   footer { text-align:center; padding:26px 20px 40px; color:var(--muted); border-top:1px solid var(--line); direction:ltr; }
+
+  /* Back button */
+  .topbar { width:min(100% - 2rem,1100px); margin:18px auto 0; }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--yellow); color:var(--navy); font-weight:700; text-decoration:none; padding:8px 20px; border-radius:12px; border:2px solid var(--yellow); transition:background .2s; cursor:pointer; }
+  .btn:hover { background:#fff; }
+  /* Cards: colored top border + real button */
+  .card { border-top:5px solid var(--sky); cursor:pointer; }
+  .card:nth-child(even) { border-top-color:var(--yellow); }
+  .go { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; background:var(--sky); color:var(--navy); padding:6px 18px; border-radius:12px; font-weight:700; transition:background .2s; }
+  .card:nth-child(even) .go { background:var(--yellow); }
+  .card:hover .go { background:var(--teal); color:#fff; }
+  .chips b { background:var(--sky-soft); color:#1c6e99; }
+  .card:nth-child(even) .chips b { background:var(--yellow-soft); color:#8a6200; }
 </style>
 </head>
 <body>
+<div class="topbar"><a class="btn" href="../../repo-overview.html"><i class="fa-solid fa-arrow-right"></i> الرجوع لصفحة الريبو</a></div>
 <header class="hero">
   <small>CSS PROJECTS</small>
   <h1>مشاريع CSS كاملة</h1>
-  <p>6 مشاريع جاهزة، كل مشروع الكود الخاص به مقسم لأجزاء موضحة داخل كومنت وبيستخدم Grid و Flexbox و Variables و Responsive.</p>
+  <p>6 مشاريع جاهزة، كل واحد كوده مقسم لأقسام واضحة، وبيستخدم Grid و Flexbox و Variables و Responsive.</p>
   <div class="tags"><span>Grid</span><span>Flexbox</span><span>CSS Variables</span><span>Responsive</span></div>
 </header>
 
 <main class="grid">
-  <a class="card" href="antique/index.html"><img src="thumbs/antique.jpg" alt="Antique"><div class="body"><h2>Antique</h2><p>موقع متجر انتيكات بصفحة Landing كاملة.</p><div class="chips"><b>Grid</b><b>clamp()</b></div><span class="go">افتح المشروع ←</span></div></a>
-  <a class="card" href="Brikly/index.html"><img src="thumbs/Brikly.jpg" alt="Brikly"><div class="body"><h2>Brikly</h2><p>موقع شركة خدمات مع شهادات وعملاء.</p><div class="chips"><b>Grid auto-fit</b><b>Flexbox</b></div><span class="go">افتح المشروع ←</span></div></a>
-  <a class="card" href="organic/index.html"><img src="thumbs/organic.jpg" alt="Organic"><div class="body"><h2>Organic</h2><p>موقع منتجات عضوية.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
-  <a class="card" href="beauty-store/index.html"><img src="thumbs/beauty-store.jpg" alt="Beauty Store"><div class="body"><h2>Beauty Store</h2><p>متجر منتجات تجميل.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
-  <a class="card" href="portfolio/index.html"><img src="thumbs/portfolio.jpg" alt="Portfolio"><div class="body"><h2>Portfolio</h2><p>موقع Portfolio شخصي.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع ←</span></div></a>
-  <a class="card" href="book-store/index.html"><img src="thumbs/book-store.jpg" alt="Book Store"><div class="body"><h2>Book Store</h2><p>موقع مؤلف ومتجر كتب.</p><div class="chips"><b>Grid auto-fit</b><b>Responsive</b></div><span class="go">افتح المشروع ←</span></div></a>
+  <a class="card" href="antique/index.html"><img src="thumbs/antique.jpg" alt="Antique"><div class="body"><h2>Antique</h2><p>موقع متجر انتيكات بصفحة Landing كاملة.</p><div class="chips"><b>Grid</b><b>clamp()</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
+  <a class="card" href="Brikly/index.html"><img src="thumbs/Brikly.jpg" alt="Brikly"><div class="body"><h2>Brikly</h2><p>موقع شركة خدمات مع شهادات وعملاء.</p><div class="chips"><b>Grid auto-fit</b><b>Flexbox</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
+  <a class="card" href="organic/index.html"><img src="thumbs/organic.jpg" alt="Organic"><div class="body"><h2>Organic</h2><p>موقع منتجات عضوية.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
+  <a class="card" href="beauty-store/index.html"><img src="thumbs/beauty-store.jpg" alt="Beauty Store"><div class="body"><h2>Beauty Store</h2><p>متجر منتجات تجميل.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
+  <a class="card" href="portfolio/index.html"><img src="thumbs/portfolio.jpg" alt="Portfolio"><div class="body"><h2>Portfolio</h2><p>موقع Portfolio شخصي.</p><div class="chips"><b>Flexbox</b><b>Grid</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
+  <a class="card" href="book-store/index.html"><img src="thumbs/book-store.jpg" alt="Book Store"><div class="body"><h2>Book Store</h2><p>موقع مؤلف ومتجر كتب.</p><div class="chips"><b>Grid auto-fit</b><b>Responsive</b></div><span class="go">افتح المشروع <i class="fa-solid fa-arrow-left"></i></span></div></a>
 </main>
 
 <footer>By : Asmaa Said | Frontend Developer</footer>
