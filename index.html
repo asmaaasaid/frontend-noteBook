@@ -10,187 +10,212 @@
 <style>
   /* ========== 01. Variables ========== */
   :root {
-    --bg:#f4f8fb; --card:#fff; --ink:#12263f; --muted:#5b6f86; --line:#dce7f0;
-    --teal:#14a3a0; --sky:#8fd3f4; --sky-soft:#e3f4fd; --yellow:#ffd166; --yellow-soft:#fff4d1;
-    --navy:#0b1b33; --radius:18px;
+    --navy:#0e1f45; --navy-2:#1b3270; --yellow:#ffc933; --yellow-deep:#e5a200; --yellow-soft:#fff6d6;
+    --ink:#0e1f45; --muted:#55648a; --line:#c9d6f2; --paper:#ffffff; --radius:16px; --row:32px;
   }
 
-  /* ========== 02. Base ========== */
+  /* ========== 02. Base: ruled notebook paper ========== */
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:"Cairo",sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:"Cairo",sans-serif; color:var(--ink); line-height:var(--row); font-size:17px;
+    background-color:var(--paper);
+    background-image:linear-gradient(to bottom, transparent 0, transparent calc(var(--row) - 1px), var(--line) calc(var(--row) - 1px), var(--line) var(--row));
+    background-size:100% var(--row);
+  }
   a { cursor:pointer; }
+  .wrap { position:relative; width:min(100%,1180px); margin:0 auto; padding:0 clamp(18px,4vw,56px) 0 clamp(18px,4vw,56px); }
+  /* red-margin line (yellow here) on the right, binding holes on the left */
+  .wrap::after { content:""; position:absolute; top:0; bottom:0; right:clamp(6px,1.6vw,22px); width:3px; background:var(--yellow); box-shadow:6px 0 0 -1px rgba(255,201,51,.45); pointer-events:none; }
+  .wrap::before { content:""; position:absolute; top:0; bottom:0; left:6px; width:22px; pointer-events:none;
+    background:radial-gradient(circle at center, #fff 0 6px, var(--navy) 6px 8px, transparent 8.5px) 0 40px / 22px 180px repeat-y; opacity:.85; }
+  .inner { margin-right:clamp(20px,3vw,40px); margin-left:clamp(18px,3vw,36px); }
 
   /* ========== 03. Hero ========== */
-  .hero { padding:36px 20px 44px; text-align:center; background:linear-gradient(180deg,var(--sky-soft),var(--bg)); }
-  .brand { display:inline-flex; flex-direction:column; align-items:center; direction:ltr; margin-bottom:22px; }
-  .bubble { background:var(--yellow); color:var(--navy); font-family:Consolas,monospace; font-weight:800; font-size:.95rem; padding:1px 14px; border-radius:12px; position:relative; margin-bottom:9px; }
-  .bubble::after { content:""; position:absolute; bottom:-7px; left:50%; transform:translateX(-50%); border:7px solid transparent; border-top-color:var(--yellow); border-bottom:0; }
-  .logo { font-size:1.9rem; font-weight:800; letter-spacing:.01em; display:flex; align-items:center; color:var(--navy); }
-  .logo .hub { color:var(--teal); }
-  .logo svg { width:.9em; height:.9em; margin:0 1px; }
-  .hero h1 { font-size:clamp(2rem,5vw,3.3rem); font-weight:800; margin:4px 0; direction:ltr; }
-  .hero h1 span { color:var(--teal); direction:ltr; unicode-bidi:isolate; }
-  .hero p { max-width:680px; margin:0 auto; color:var(--muted); font-size:1.05rem; }
-  .tags { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:24px; direction:ltr; }
-  .tags span { background:#fff; border:1px solid var(--line); padding:4px 16px; border-radius:999px; font-size:.9rem; font-weight:600; }
-  .tags .now { border-color:var(--sky); background:var(--sky-soft); }
-  .tags .soon { border-style:dashed; border-color:var(--yellow); background:var(--yellow-soft); }
-  .legend { margin-top:12px; font-size:.85rem; color:var(--muted); }
+  .hero { padding:48px 0 16px; text-align:center; }
+  .brand { display:inline-flex; flex-direction:column; align-items:center; direction:ltr; margin-bottom:20px; }
+  .bubble { background:var(--yellow); color:var(--navy); font-family:Consolas,monospace; font-weight:800; font-size:1.7rem; line-height:1.3; padding:2px 24px; border-radius:18px; position:relative; margin-bottom:14px; box-shadow:0 4px 0 var(--navy); border:2px solid var(--navy); }
+  .bubble::after { content:""; position:absolute; bottom:-12px; left:50%; transform:translateX(-50%); border:11px solid transparent; border-top-color:var(--navy); border-bottom:0; }
+  .logo { font-size:clamp(3.2rem,9vw,5.4rem); line-height:1.1; font-weight:800; letter-spacing:.01em; display:flex; align-items:center; color:var(--navy); }
+  .logo .hub { color:var(--yellow-deep); }
+  .logo svg { width:.9em; height:.9em; margin:0 2px; }
+  .hero h1 { font-size:clamp(1.7rem,4.6vw,2.8rem); font-weight:800; line-height:1.4; direction:ltr; margin:6px 0 4px; }
+  .hero h1 .en { background:linear-gradient(transparent 62%, var(--yellow) 62%); padding:0 8px; }
+  .hero h1 .ar { font-size:.6em; color:var(--muted); font-weight:700; }
+  .hero p { max-width:700px; margin:6px auto 0; color:var(--muted); font-size:1.05rem; }
+  .tags { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:22px 0 0; direction:ltr; line-height:1.4; }
+  .tags span { background:#fff; color:var(--navy); border:2px solid var(--navy); padding:3px 16px; border-radius:999px; font-size:.88rem; font-weight:700; }
+  .tags .soon { border-style:dashed; border-color:var(--yellow-deep); background:var(--yellow-soft); color:#7a5600; }
+  .legend { margin-top:14px; font-size:.85rem; color:var(--muted); line-height:1.6; }
+  .legend b { display:inline-block; width:12px; height:12px; border-radius:50%; background:var(--navy); vertical-align:middle; margin-left:6px; }
+  .legend b.y { background:var(--yellow); border:2px solid var(--yellow-deep); }
 
-  /* ========== 04. Sections & cards ========== */
-  .sec { width:min(100% - 2rem,1100px); margin:38px auto 0; }
-  .sec h2 { font-size:1.45rem; margin-bottom:2px; }
-  .sec > p { color:var(--muted); }
-  .grid { margin-top:16px; display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); }
-  .card { background:var(--card); border:1px solid var(--line); border-top:5px solid var(--sky); border-radius:var(--radius); display:flex; flex-direction:column; transition:transform .25s, box-shadow .25s; }
-  .card:hover { transform:translateY(-6px); box-shadow:0 16px 36px rgba(18,38,63,.12); }
-  .card.y { border-top-color:var(--yellow); }
-  .card.t { border-top-color:var(--teal); }
-  .body { padding:20px 20px 22px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .ico { width:52px; height:52px; border-radius:14px; display:grid; place-items:center; font-size:1.5rem; background:var(--sky-soft); color:#1c7fb0; }
-  .y .ico { background:var(--yellow-soft); color:#b07d00; }
-  .t .ico { background:#e1f5f3; color:var(--teal); }
-  .body h3 { font-size:1.2rem; direction:ltr; text-align:right; unicode-bidi:isolate; }
-  .body p { color:var(--muted); font-size:.95rem; flex:1; }
+  /* ========== 04. Sections ========== */
+  .sec { margin-top:var(--row); }
+  .sec-head { display:flex; align-items:center; gap:14px; margin-bottom:8px; }
+  .sec-no { flex:0 0 auto; font-family:Consolas,monospace; font-weight:800; background:var(--navy); color:var(--yellow); border-radius:10px; padding:0 12px; line-height:36px; font-size:1.05rem; direction:ltr; }
+  .sec h2 { font-size:1.55rem; font-weight:800; line-height:var(--row); }
+  .sec > p { color:var(--muted); margin-bottom:16px; }
 
-  /* ========== 05. Buttons ========== */
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; align-self:flex-start; background:var(--teal); color:#fff; font-weight:700; text-decoration:none; padding:8px 20px; border-radius:12px; border:2px solid var(--teal); transition:background .2s, color .2s; cursor:pointer; }
-  .btn:hover { background:#fff; color:var(--teal); }
-  .btn.sky { background:var(--sky); border-color:var(--sky); color:var(--navy); }
-  .btn.sky:hover { background:#fff; }
-  .btn.yellow { background:var(--yellow); border-color:var(--yellow); color:var(--navy); }
-  .btn.yellow:hover { background:#fff; }
+  /* ========== 05. Cards (index cards) ========== */
+  .grid { display:grid; gap:26px; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); margin-top:14px; }
+  .card { position:relative; background:#fff; border:2px solid var(--navy); border-radius:var(--radius); box-shadow:6px 6px 0 var(--yellow); display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s; line-height:1.7; }
+  .card:hover { transform:translate(-3px,-3px); box-shadow:9px 9px 0 var(--yellow); }
+  .card-top { display:flex; align-items:center; gap:14px; padding:16px 18px 0; }
+  .ico { flex:0 0 auto; width:54px; height:54px; border-radius:14px; display:grid; place-items:center; font-size:1.55rem; background:var(--navy); color:var(--yellow); }
+  .card-top h3 { font-size:1.25rem; font-weight:800; direction:ltr; unicode-bidi:isolate; text-align:right; line-height:1.3; }
+  .card-top small { display:block; color:var(--muted); font-weight:600; font-size:.8rem; direction:ltr; text-align:right; }
+  .tab { position:absolute; top:-14px; left:18px; background:var(--yellow); color:var(--navy); border:2px solid var(--navy); border-radius:10px 10px 0 0; border-bottom:0; font-family:Consolas,monospace; font-weight:800; font-size:.72rem; letter-spacing:.06em; padding:0 12px; line-height:22px; direction:ltr; }
+  .body { padding:10px 18px 18px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .body p { color:var(--muted); font-size:.97rem; flex:1; }
   .meta { display:flex; flex-wrap:wrap; gap:6px; }
-  .meta span { font-size:.78rem; font-weight:600; color:var(--muted); background:#f0f5f9; border:1px solid var(--line); padding:1px 10px; border-radius:8px; cursor:default; }
-  .hero h1 .ar { font-style:normal; font-size:.6em; color:var(--muted); font-weight:700; }
-  .sub { display:flex; flex-wrap:wrap; gap:8px; direction:ltr; margin:6px 0 4px; }
-  .sub a { font-size:.82rem; font-weight:600; background:var(--sky-soft); border:1px solid var(--sky); color:var(--ink); text-decoration:none; padding:3px 12px; border-radius:10px; transition:background .2s; }
-  .sub a:hover { background:var(--yellow); border-color:var(--yellow); }
+  .meta span { font-size:.76rem; font-weight:700; color:var(--navy); background:var(--yellow-soft); border:1px solid var(--yellow); padding:0 10px; border-radius:8px; line-height:1.7; cursor:default; }
+  .sub { display:flex; flex-wrap:wrap; gap:8px; direction:ltr; }
+  .sub a { font-size:.8rem; font-weight:700; line-height:1.6; color:var(--navy); text-decoration:none; background:#fff; border:2px solid var(--navy); padding:1px 12px; border-radius:10px; transition:background .15s, color .15s; }
+  .sub a:hover { background:var(--navy); color:var(--yellow); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; align-self:flex-start; background:var(--navy); color:var(--yellow); font-weight:800; text-decoration:none; padding:5px 20px; line-height:1.6; border-radius:12px; border:2px solid var(--navy); transition:background .15s, color .15s; cursor:pointer; }
+  .btn:hover { background:var(--yellow); color:var(--navy); }
+  .btn.alt { background:var(--yellow); color:var(--navy); }
+  .btn.alt:hover { background:var(--navy); color:var(--yellow); }
 
   /* ========== 06. Coming soon ========== */
-  .soon-grid { margin-top:16px; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); }
-  .soon-item { background:var(--yellow-soft); border:1px dashed var(--yellow); border-radius:14px; padding:14px 16px; display:flex; align-items:center; gap:12px; font-weight:700; direction:ltr; }
-  .soon-item i { color:#b07d00; font-size:1.3rem; width:26px; text-align:center; }
+  .soon-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin-top:14px; }
+  .soon-item { background:var(--yellow-soft); border:2px dashed var(--yellow-deep); border-radius:14px; padding:6px 16px; display:flex; align-items:center; gap:12px; font-weight:700; direction:ltr; line-height:1.6; }
+  .soon-item i { color:var(--yellow-deep); font-size:1.25rem; width:26px; text-align:center; }
 
   /* ========== 07. Folder map ========== */
-  .tree { background:var(--navy); color:#d9e6f2; border-radius:var(--radius); padding:20px 24px; direction:ltr; text-align:left; overflow-x:auto; font-family:Consolas,monospace; font-size:.92rem; line-height:1.9; margin-top:14px; }
-  .tree a { color:var(--sky); text-decoration:none; }
-  .tree a:hover { color:var(--yellow); text-decoration:underline; }
-  .tree i { color:#8aa0b8; font-style:normal; }
+  .tree { background:var(--navy); color:#dbe4fa; border-radius:var(--radius); border:2px solid var(--navy); box-shadow:6px 6px 0 var(--yellow); padding:20px 24px; direction:ltr; text-align:left; overflow-x:auto; font-family:Consolas,monospace; font-size:.92rem; line-height:1.9; margin-top:14px; }
+  .tree a { color:var(--yellow); text-decoration:none; }
+  .tree a:hover { text-decoration:underline; }
+  .tree i { color:#8d9cc7; font-style:normal; }
 
   /* ========== 08. Footer ========== */
-  footer { margin-top:50px; text-align:center; padding:26px 20px 40px; color:var(--muted); border-top:1px solid var(--line); direction:ltr; }
+  footer { margin-top:calc(var(--row) * 2); text-align:center; padding:0 0 var(--row); color:var(--muted); direction:ltr; font-weight:600; }
+  footer b { color:var(--navy); }
+
+  @media (max-width:640px){ .wrap::before{display:none} .inner{margin-left:0} .hero{padding-top:32px} }
 </style>
 </head>
 <body>
+<div class="wrap"><div class="inner">
 
 <header class="hero">
   <!-- Brand: CodeHub (the "o" is a magnifier lens) -->
   <div class="brand">
     <div class="bubble">&lt;/&gt;</div>
-    <div class="logo">C<svg viewBox="0 0 24 24" fill="none" stroke="#14a3a0" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>de<span class="hub">Hub</span></div>
+    <div class="logo">C<svg viewBox="0 0 24 24" fill="none" stroke="#0e1f45" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>de<span class="hub">Hub</span></div>
   </div>
-
-  <h1><span>Frontend Notebook</span> <em class="ar">| بالعربي</em></h1>
+  <h1><span class="en">Frontend Notebook</span> <em class="ar">| بالعربي</em></h1>
   <p>ملخصات وشروحات وتمارين ومشاريع وأسئلة انترفيو في الـ Frontend، مكتوبة بالعربي ومبسطة بأمثلة عملية. المحتوى بيتحدث باستمرار وبتتضاف عليه مواضيع جديدة كل فترة.</p>
-
   <div class="tags">
-    <span class="now">HTML</span><span class="now">CSS</span><span class="now">Practice</span><span class="now">Projects</span><span class="now">Interview Q&amp;A</span>
-    <span class="soon">JavaScript</span><span class="now">React</span><span class="now">Git &amp; GitHub</span>
+    <span>HTML</span><span>CSS</span><span>Practice</span><span>Projects</span><span>Interview Q&amp;A</span><span>JavaScript Review</span><span>React</span><span>Git &amp; GitHub</span><span>Shortcuts</span><span>Extensions</span>
+    <span class="soon">Libraries</span><span class="soon">Documentation</span>
   </div>
-  <div class="legend">الأزرق: متاح حاليا | الأصفر: قريبا</div>
+  <div class="legend"><b></b>متاح حاليا <b class="y" style="margin-right:14px"></b>قريبا</div>
 </header>
 
+<!-- ===== 01 Basics ===== -->
 <section class="sec">
-  <h2>محتوى الـ Notebook</h2>
-  <p>اختار القسم اللي محتاجه، وكل قسم في فولدر مستقل.</p>
+  <div class="sec-head"><span class="sec-no">01</span><h2>الأساسيات</h2></div>
+  <p>ابدأ من هنا: HTML و CSS، وكل قسم في فولدر مستقل.</p>
   <div class="grid">
-    <div class="card"><div class="body">
-      <span class="ico"><i class="fa-brands fa-html5"></i></span>
-      <h3>html</h3><p>شرح عناصر الصفحة، وإزاي تبني نموذج إدخال بيانات (Form)، وتكتب HTML منظم ومفهوم.</p>
-      <div class="meta"><span>ملخصات</span><span>أسئلة التمارين</span><span>أسئلة الانترفيو</span></div>
-      <a class="btn sky" href="html/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
+    <article class="card"><span class="tab">HTML</span>
+      <div class="card-top"><span class="ico"><i class="fa-brands fa-html5"></i></span><div><h3>html</h3><small>Structure</small></div></div>
+      <div class="body"><p>شرح عناصر الصفحة، وإزاي تبني نموذج إدخال بيانات (Form)، وتكتب HTML منظم ومفهوم.</p>
+        <div class="meta"><span>ملخصات</span><span>أسئلة التمارين</span><span>أسئلة الانترفيو</span></div>
+        <a class="btn" href="html/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a></div></article>
 
-    <div class="card y"><div class="body">
-      <span class="ico"><i class="fa-brands fa-css3-alt"></i></span>
-      <h3>css</h3><p>شرح CSS من الأساسيات لحد الـ Flexbox والـ Grid والـ Responsive Design.</p>
-      <div class="meta"><span>ملخصات</span><span>أسئلة الانترفيو</span></div>
-      <a class="btn yellow" href="css/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
-
-    <div class="card t"><div class="body">
-      <span class="ico"><i class="fa-solid fa-flask"></i></span>
-      <h3>css-practice</h3><p>تمارين عملية بعد كل جزء، ومعاها مشروع نهائي في الآخر.</p>
-      <div class="sub">
-        <a href="css/css-practice/part-1-basics/">Part 1 Basics</a><a href="css/css-practice/part-2-text-links/">Part 2 Text &amp; Links</a><a href="css/css-practice/part-3-layout/">Part 3 Layout</a><a href="css/css-practice/part-4-flexbox/">Part 4 Flexbox</a><a href="css/css-practice/part-5-motion-variables/">Part 5 Motion</a><a href="css/css-practice/part-6-responsive-grid/">Part 6 Grid</a><a href="css/css-practice/final-project/">final-project</a>
-      </div>
-      <a class="btn" href="css/css-practice/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
-
-    <div class="card"><div class="body">
-      <span class="ico"><i class="fa-solid fa-rocket"></i></span>
-      <h3>css-projects</h3><p>6 مشاريع كاملة بكود مقسم وبتعليقات توضح كل قسم.</p>
-      <div class="sub">
-        <a href="css/projects-organized/antique/index.html">Antique</a><a href="css/projects-organized/Brikly/index.html">Brikly</a><a href="css/projects-organized/organic/index.html">Organic</a><a href="css/projects-organized/beauty-store/index.html">Beauty Store</a><a href="css/projects-organized/portfolio/index.html">Portfolio</a><a href="css/projects-organized/book-store/index.html">Book Store</a>
-      </div>
-      <a class="btn sky" href="css/projects-organized/index.html">كل المشاريع <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
-    
-    <div class="card y"><div class="body">
-      <span class="ico"><i class="fa-solid fa-screwdriver-wrench"></i></span>
-      <h3>dev-tools</h3><p>كل الأدوات اللي بتحتاجها حوالين الكود: Git و GitHub، ورفع المشاريع، وتفعيل GitHub Pages لحد ما موقعك يبقى أونلاين، ومعاهم صفحة الاختصارات والإضافات.</p>
-      <div class="sub">
-        <a href="dev-tools/Git-and-GitHub-Frontend-Notebook.pdf">Git &amp; GitHub</a><a href="dev-tools/Deploy-Projects-GitHub-Frontend-Notebook.pdf">رفع المشاريع و GitHub Pages</a><a href="dev-tools/shortcuts-and-extensions.html">Shortcuts &amp; Extensions</a>
-      </div>
-      <div class="meta"><span>Git</span><span>GitHub</span><span>رفع المشاريع</span><span>GitHub Pages</span></div>
-      <a class="btn yellow" href="dev-tools/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
-
-    <div class="card"><div class="body">
-      <span class="ico"><i class="fa-solid fa-keyboard"></i></span>
-      <h3>Workflow Kit</h3><p>اختصارات VS Code والمتصفح وويندوز، و18 إضافة VS Code و12 إضافة Chrome، منهم أدوات React، كلها بشرح بالعربي وبحث سريع.</p>
-      <div class="meta"><span>Shortcuts</span><span>VS Code Extensions</span><span>Chrome Extensions</span></div>
-      <a class="btn sky" href="dev-tools/shortcuts-and-extensions.html">افتح الصفحة <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
-
-    <div class="card"><div class="body">
-      <span class="ico"><i class="fa-brands fa-react"></i></span>
-      <h3>react</h3><p>كل اللي محتاجه عشان تبدأ React بالعربي: مراجعة على مفاهيم JavaScript اللي هتستخدمها في React، وبعدها شرح React أسبوع بأسبوع.</p>
-      <div class="sub">
-        <a href="react/JavaScript-for-React-Asmaa-Said.pdf">مراجعة JavaScript قبل React</a><a href="react/React-Week-1-Frontend-Notebook.pdf">Week 1: Welcome to React</a>
-      </div>
-      <div class="meta"><span>مراجعة JavaScript</span><span>ملخصات</span><span>مشاريع الأسبوع</span></div>
-      <a class="btn sky" href="react/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a>
-    </div></div>
+    <article class="card"><span class="tab">CSS</span>
+      <div class="card-top"><span class="ico"><i class="fa-brands fa-css3-alt"></i></span><div><h3>css</h3><small>Styling</small></div></div>
+      <div class="body"><p>شرح CSS من الأساسيات لحد الـ Flexbox والـ Grid والـ Responsive Design.</p>
+        <div class="meta"><span>ملخصات</span><span>أسئلة الانترفيو</span></div>
+        <a class="btn" href="css/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a></div></article>
   </div>
 </section>
 
+<!-- ===== 02 Practice & projects ===== -->
 <section class="sec">
-  <h2>قريبا في الـ Notebook</h2>
+  <div class="sec-head"><span class="sec-no">02</span><h2>تمارين ومشاريع</h2></div>
+  <p>طبق اللي اتعلمته: تمارين بعد كل جزء، ومشاريع كاملة بكود مقسم.</p>
+  <div class="grid">
+    <article class="card"><span class="tab">PRACTICE</span>
+      <div class="card-top"><span class="ico"><i class="fa-solid fa-flask"></i></span><div><h3>css-practice</h3><small>Exercises</small></div></div>
+      <div class="body"><p>تمارين عملية بعد كل جزء، ومعاها مشروع نهائي في الآخر.</p>
+        <div class="sub"><a href="css/css-practice/part-1-basics/">Part 1 Basics</a><a href="css/css-practice/part-2-text-links/">Part 2 Text &amp; Links</a><a href="css/css-practice/part-3-layout/">Part 3 Layout</a><a href="css/css-practice/part-4-flexbox/">Part 4 Flexbox</a><a href="css/css-practice/part-5-motion-variables/">Part 5 Motion</a><a href="css/css-practice/part-6-responsive-grid/">Part 6 Grid</a><a href="css/css-practice/final-project/">final-project</a></div>
+        <a class="btn" href="css/css-practice/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a></div></article>
+
+    <article class="card"><span class="tab">PROJECTS</span>
+      <div class="card-top"><span class="ico"><i class="fa-solid fa-rocket"></i></span><div><h3>css-projects</h3><small>Real projects</small></div></div>
+      <div class="body"><p>6 مشاريع كاملة بكود مقسم وبتعليقات توضح كل قسم.</p>
+        <div class="sub"><a href="css/projects/antique/index.html">Antique</a><a href="css/projects/Brikly/index.html">Brikly</a><a href="css/projects/organic/index.html">Organic</a><a href="css/projects/beauty-store/index.html">Beauty Store</a><a href="css/projects/portfolio/index.html">Portfolio</a><a href="css/projects/book-store/index.html">Book Store</a></div>
+        <a class="btn" href="css/projects/index.html">كل المشاريع <i class="fa-solid fa-arrow-left"></i></a></div></article>
+  </div>
+</section>
+
+<!-- ===== 03 JavaScript & React ===== -->
+<section class="sec">
+  <div class="sec-head"><span class="sec-no">03</span><h2>JavaScript و React</h2></div>
+  <p>مراجعة على مفاهيم JavaScript اللي هتحتاجها، وبعدها React أسبوع بأسبوع.</p>
+  <div class="grid">
+    <article class="card"><span class="tab">REACT</span>
+      <div class="card-top"><span class="ico"><i class="fa-brands fa-react"></i></span><div><h3>react</h3><small>JavaScript review + weekly notes</small></div></div>
+      <div class="body"><p>مراجعة JavaScript قبل React، وبعدها شرح React من الصفر: Components و JSX ومشروع تطبيقي كل أسبوع.</p>
+        <!-- IMPORTANT: replace the two file names below with your real file names -->
+        <div class="sub"><a href="react/JavaScript-for-React-Asmaa-Said.pdf">JavaScript Review</a><a href="react/React-Week-1-Frontend-Notebook .pdf">Week 1: Welcome to React</a></div>
+        <a class="btn" href="react/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a></div></article>
+  </div>
+</section>
+
+<!-- ===== 04 Dev tools ===== -->
+<section class="sec">
+  <div class="sec-head"><span class="sec-no">04</span><h2>أدوات الشغل</h2></div>
+  <p>Git و GitHub ورفع المشاريع، وكل اختصار وإضافة هتحتاجها في شغلك اليومي.</p>
+  <div class="grid">
+    <article class="card"><span class="tab">DEV-TOOLS</span>
+      <div class="card-top"><span class="ico"><i class="fa-brands fa-github"></i></span><div><h3>dev-tools</h3><small>Git, GitHub &amp; deploy</small></div></div>
+      <div class="body"><p>كل اللي محتاجه حوالين الكود: Git و GitHub، ورفع المشاريع، وتفعيل GitHub Pages لحد ما موقعك يبقى أونلاين.</p>
+        <div class="sub"><a href="dev-tools/Git-and-GitHub-Frontend-Notebook.pdf">Git &amp; GitHub</a><a href="dev-tools/Deploy-Projects-GitHub-Frontend-Notebook.pdf">Deploy &amp; GitHub Pages</a></div>
+        <a class="btn" href="dev-tools/">افتح الفولدر <i class="fa-solid fa-arrow-left"></i></a></div></article>
+
+    <article class="card"><span class="tab">WORKFLOW KIT</span>
+      <div class="card-top"><span class="ico"><i class="fa-regular fa-keyboard"></i></span><div><h3>Workflow Kit</h3><small>Shortcuts &amp; Extensions</small></div></div>
+      <div class="body"><p>اختصارات VS Code والمتصفح وويندوز، و18 إضافة VS Code و12 إضافة Chrome، منهم أدوات React، كلها بشرح بالعربي وبحث سريع.</p>
+        <div class="meta"><span>Shortcuts</span><span>VS Code Extensions</span><span>Chrome Extensions</span></div>
+        <a class="btn alt" href="dev-tools/shortcuts-and-extensions.html">افتح الصفحة <i class="fa-solid fa-arrow-left"></i></a></div></article>
+  </div>
+</section>
+
+<!-- ===== Coming soon ===== -->
+<section class="sec">
+  <div class="sec-head"><span class="sec-no">05</span><h2>قريبا في الـ Notebook</h2></div>
   <p>الـ Notebook بيتوسع باستمرار، ودي المواضيع اللي جاية.</p>
   <div class="soon-grid">
-    <div class="soon-item"><i class="fa-brands fa-js"></i>JavaScript</div>
-    <div class="soon-item"><i class="fa-brands fa-react"></i>React</div>
+    <div class="soon-item"><i class="fa-solid fa-wand-magic-sparkles"></i>Animation Libraries</div>
+    <div class="soon-item"><i class="fa-solid fa-images"></i>Slider Libraries</div>
+    <div class="soon-item"><i class="fa-solid fa-layer-group"></i>UI Libraries</div>
+    <div class="soon-item"><i class="fa-solid fa-book-open"></i>Documentation</div>
     <div class="soon-item"><i class="fa-solid fa-globe"></i>Useful Websites</div>
     <div class="soon-item"><i class="fa-solid fa-circle-question"></i>Interview Questions</div>
   </div>
 </section>
 
+<!-- ===== Folder map ===== -->
 <section class="sec">
-  <h2>هيكل الـ Notebook</h2>
+  <div class="sec-head"><span class="sec-no">06</span><h2>هيكل الـ Notebook</h2></div>
   <p>ده التنظيم الأساسي للمحتوى، ودوس على أي اسم وهتروح له.</p>
-<div class="tree"><pre>frontend-notebook/
+  <div class="tree"><pre>frontend-notebook/
 ├── <a href="html/">html/</a>                  <i># ملخصات + أسئلة تمارين + أسئلة انترفيو</i>
 ├── <a href="css/">css/</a>                   <i># ملخصات + أسئلة انترفيو</i>
 │   ├── <a href="css/css-practice/">css-practice/</a>       <i># تمارين Part 1 → 6 + final-project</i>
-│   └── <a href="css/projects-organized/index.html">projects-organized/</a>   <i># 6 مشاريع كاملة</i>
-├── <a href="dev-tools/">dev-tools/</a>             <i># Git و GitHub + رفع المشاريع + GitHub Pages</i>
-│   └── <a href="dev-tools/shortcuts-and-extensions.html">shortcuts-and-extensions</a>  <i># اختصارات + إضافات</i>
-├── <a href="react/">react/</a>                <i># مراجعة JavaScript + ملخصات React</i>
+│   └── <a href="css/projects/index.html">projects/</a>           <i># 6 مشاريع كاملة</i>
+├── <a href="react/">react/</a>                 <i># مراجعة JavaScript + ملخصات React</i>
+├── <a href="dev-tools/">dev-tools/</a>             <i># Git و GitHub + رفع المشاريع + اختصارات وإضافات</i>
+│   └── <a href="dev-tools/shortcuts-and-extensions.html">shortcuts-and-extensions</a>  <i># Workflow Kit</i>
 └── README.md</pre></div>
 </section>
 
-<footer>Asmaa Said | Frontend Developer</footer>
+<footer>By : <b>Asmaa Said | Frontend Developer</b></footer>
+
+</div></div>
 </body>
 </html>
